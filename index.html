@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roja Katabatthula</title>
+<meta name="claude:search" content="A personal research portfolio for a PhD candidate in information science and consumer analytics. It shows her research on retail industry classification changes with a small chart of verified federal statistics, plus projects, skills, experience, education and contact links. Looks like a clean printed research plate with red and blue ink on white.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500;7..72,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday professional, calm and exact
+   IDEA a printed statistical plate from a federal data release, with her name as the title
+   PICTURE the two NAICS cases she verified, drawn as before and after rows with the change
+   COLOUR white ground, ink #10131a, carmine #c1121f accent, prussian #0b4f8a support
+   TYPE Literata display + Inter text
+   LAYOUT laptop: name and contact left, plate right; phone: name, plate, then sections */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#eef0f4);--mute:light-dark(#4a5160,#a9b0bd);--rule:light-dark(#d9dce2,#2a2f39);--red:light-dark(#c1121f,#ff6b74);--blue:light-dark(#0b4f8a,#7fb4e6);--tint:light-dark(#f3f6fa,#161b23)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Literata,Georgia,serif;font-weight:600;letter-spacing:-.02em;line-height:1.1;margin:0}
+a{color:var(--blue)}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{border-top:6px solid var(--red)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:start}
+h1{font-size:clamp(36px,5vw,52px);text-wrap:balance}
+.role{font-size:19px;margin:14px 0 6px;color:var(--ink)}
+.lead{color:var(--mute);max-width:36em;margin:0 0 22px}
+.contact{display:flex;flex-wrap:wrap;gap:10px}
+.contact a,.contact span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--rule);border-radius:6px;text-decoration:none;color:var(--ink);font-weight:500}
+.contact a.main{background:var(--blue);border-color:var(--blue);color:#fff}
+.contact a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.where{margin-top:16px;color:var(--mute);font-size:15px}
+.plate{background:var(--tint);border:1px solid var(--rule);border-radius:8px;padding:22px clamp(16px,2.5vw,28px)}
+.plate h2{font-size:24px}
+.plate p.sub{color:var(--mute);margin:8px 0 18px;font-size:15px}
+.case{padding:14px 0;border-top:1px solid var(--rule)}
+.case h3{font-size:18px;margin-bottom:10px}
+.row{display:grid;grid-template-columns:7.5em minmax(0,1fr) 4.2em;gap:10px;align-items:center;margin:8px 0}
+.row .lab{font-size:14px;color:var(--mute)}
+.track{position:relative;height:28px}
+.bar{position:absolute;left:0;height:12px;border-radius:2px}
+.bar.a{top:0;background:color-mix(in srgb,var(--blue) 35%,transparent)}
+.bar.b{top:14px;background:var(--blue)}
+.vals{font-size:13px;color:var(--mute);white-space:nowrap}
+.chg{font-weight:600;color:var(--red);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.key{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--mute);margin-top:10px}
+.key i{display:inline-block;width:14px;height:10px;border-radius:2px;margin-right:6px;vertical-align:middle}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="band top">
+<div class="wrap hero">
+  <div>
+    <h1>Roja Katabatthula</h1>
+    <p class="role">Ph.D. Candidate, Information Science (Consumer Analytics), University of North Texas</p>
+    <p class="lead">I study how changes to the North American Industry Classification System (NAICS) affect U.S. retail statistics, using QCEW, Census, BLS and FRED data in Python, SQL and R. I build dashboards in Tableau and Power BI. Expected graduation December 2027; seeking Summer 2027 data science and analytics internships.</p>
+    <div class="contact">
+      <a class="main" href="https://www.linkedin.com/in/roja-katabatthula">LinkedIn</a>
+      <a href="mailto:roja.kaatabatthula@gmail.com">Email</a>
+    </div>
+    <p class="where">roja.kaatabatthula@gmail.com · Atlanta, GA and Dallas, TX</p>
+  </div>
+  <section class="plate" aria-labelledby="pt">
+    <h2 id="pt">When an industry code changes, the numbers move</h2>
+    <p class="sub">Two NAICS cases I verified directly from BLS QCEW files. Each bar pair shows the year before and after the change.</p>
+    <div id="cases"></div>
+    <div class="key"><span><i style="background:color-mix(in srgb,var(--blue) 35%,transparent)"></i>Before</span><span><i style="background:var(--blue)"></i>After</span><span style="color:var(--red);font-weight:600">% change</span></div>
+  </section>
+</div>
+</header>
+
+<style>
+.sec h2{font-size:clamp(28px,3vw,34px);margin-bottom:20px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.card{border:1px solid var(--rule);border-radius:8px;padding:22px}
+.card h3{font-size:20px;margin-bottom:6px}
+.card .meta{font-size:14px;color:var(--blue);font-weight:600;margin-bottom:10px}
+.card p{margin:0;color:var(--mute)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.tags span{font-size:13px;padding:3px 10px;border-radius:99px;background:var(--tint);border:1px solid var(--rule)}
+@media(max-width:700px){.grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band sec">
+<div class="wrap">
+  <h2>Research and projects</h2>
+  <div class="grid" id="projects"></div>
+</div>
+</section>
+
+<style>
+.alt{background:var(--tint);border-block:1px solid var(--rule)}
+.cols{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.item{padding:14px 0;border-top:1px solid var(--rule)}
+.item:first-of-type{border-top:0}
+.item .t{font-weight:600}
+.item .d{font-size:14px;color:var(--mute);white-space:nowrap}
+.item .h{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px}
+.item p{margin:4px 0 0;color:var(--mute);font-size:15px}
+.skill h3{font-size:16px;font-family:Inter,system-ui,sans-serif;letter-spacing:0;margin:18px 0 8px}
+.skill h3:first-child{margin-top:0}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band sec alt">
+<div class="wrap cols">
+  <div>
+    <h2>Experience</h2>
+    <div id="exp"></div>
+  </div>
+  <div>
+    <h2>Skills</h2>
+    <div class="skill" id="skills"></div>
+  </div>
+</div>
+</section>
+
+<style>
+.foot{font-size:15px;color:var(--mute)}
+.foot .cols{align-items:start}
+</style>
+<section class="band sec">
+<div class="wrap cols">
+  <div>
+    <h2>Education</h2>
+    <div id="edu"></div>
+  </div>
+  <div>
+    <h2>Awards and affiliations</h2>
+    <div id="awards"></div>
+  </div>
+</div>
+</section>
+<footer class="band foot alt">
+<div class="wrap">Roja Katabatthula · <a href="https://www.linkedin.com/in/roja-katabatthula">linkedin.com/in/roja-katabatthula</a> · roja.kaatabatthula@gmail.com</div>
+</footer>
+
+<script>
+{
+const cases=[
+ {name:"2017 NAICS merger reconstruction",y:["2016","2017"],rows:[["Establishments",24911,26623],["Employees",367453,404190]]},
+ {name:"Gasoline Stations, 2022 revision",y:["2021","2022"],rows:[["Establishments",98484,99522],["Employees",838195,862925]]}
+];
+const f=n=>n.toLocaleString("en-US");
+document.getElementById("cases").innerHTML=cases.map(c=>`<div class="case"><h3>${c.name}</h3>${c.rows.map(r=>{const m=Math.max(r[1],r[2]);const p=((r[2]-r[1])/r[1]*100).toFixed(1);return `<div class="row"><div class="lab">${r[0]}</div><div><div class="track"><div class="bar a" style="width:${r[1]/m*100}%"></div><div class="bar b" style="width:${r[2]/m*100}%"></div></div><div class="vals">${c.y[0]}: ${f(r[1])} · ${c.y[1]}: ${f(r[2])}</div></div><div class="chg">+${p}%</div></div>`}).join("")}</div>`).join("");
+
+const projects=[
+ {t:"Changing Retail Classifications",m:"Dissertation",d:"How NAICS revisions break the comparability of U.S. retail statistics over time, and how to harmonise series across classification changes. Includes source verification of individual cases against BLS QCEW files.",k:["Python","SQL","R","QCEW","Census","BLS","FRED","Longitudinal analysis"]},
+ {t:"Algorithmic Remorse",m:"Survey study",d:"A survey based study of consumer regret after following algorithmic recommendations, moderated by shopping goal specificity. Abstract selected for a UNT Research Day poster presentation.",k:["Survey design","Consumer behaviour","Recommendation systems"]},
+ {t:"AI Literacy in Academic Libraries",m:"Research Assistant, PI Dr. Brady Lund",d:"Building the literature base for two planned papers; screened 32 scholarly articles on general AI literacy, AI literacy frameworks and critical AI literacy, and verified contact details for the study sample.",k:["Literature review","AI literacy","Research data"]},
+ {t:"Retail Economic Dashboards",m:"Tableau",d:"Dashboards that combine multiple economic indicators to show U.S. retail trends clearly for non-technical readers.",k:["Tableau","Power BI","Data storytelling"]}
+];
+document.getElementById("projects").innerHTML=projects.map(p=>`<article class="card"><div class="meta">${p.m}</div><h3>${p.t}</h3><p>${p.d}</p><div class="tags">${p.k.map(x=>`<span>${x}</span>`).join("")}</div></article>`).join("");
+
+const exp=[
+ ["Doctoral Researcher","University of North Texas","2024 to present","Analyse U.S. retail employment and establishment trends with QCEW, Census, BLS and FRED data."],
+ ["Research Assistant","CHILL Lab, University of North Texas","Jul 2026 to present","AI literacy in academic libraries project with Dr. Brady Lund."],
+ ["Teaching Assistant","University of North Texas","Aug 2024 to present","Data Visualization and Big Data in Social Network Analysis; guide graduate students in Tableau, Power BI and NodeXL Pro."],
+ ["Junior Data Analyst","Flyhigh Staffing Solutions","Oct 2023 to Jul 2024","Operational reports, workforce trend analyses and dashboards in Excel and Tableau."]
+];
+document.getElementById("exp").innerHTML=exp.map(e=>`<div class="item"><div class="h"><span class="t">${e[0]}, ${e[1]}</span><span class="d">${e[2]}</span></div><p>${e[3]}</p></div>`).join("");
+
+const skills=[["Programming","Python, SQL, R, SAS Enterprise Miner"],["Visualisation","Tableau, Power BI, Advanced Excel, NodeXL Pro"],["Methods","Regression, longitudinal analysis, survey design, social network analysis, data harmonisation"],["Data","QCEW, Census Bureau retail statistics, BLS, FRED"],["Languages","English, Telugu"]];
+document.getElementById("skills").innerHTML=skills.map(s=>`<h3>${s[0]}</h3><div>${s[1]}</div>`).join("");
+
+const edu=[["Ph.D., Information Science (Consumer Analytics)","University of North Texas","Expected Dec 2027","GPA 3.91. Passed the qualifying examination; at the dissertation stage."],["M.S., Merchandising and Buying Techniques","University of North Texas","2023","GPA 3.9"],["B.F.Tech., Fashion Technology","National Institute of Fashion Technology, Hyderabad","2020",""]];
+document.getElementById("edu").innerHTML=edu.map(e=>`<div class="item"><div class="h"><span class="t">${e[0]}</span><span class="d">${e[2]}</span></div><p>${e[1]}${e[3]?". "+e[3]:""}</p></div>`).join("");
+
+const aw=[["CMAA Shark Tank Runner-Up Award","CMAA World Conference, 2025"],["CMHT MDR/Sample Sale and J.C. Penney Scholarships in Merchandising","University of North Texas"],["Member","Computational Humanities and Innovative Literacies Lab (CHILL); ASIS&T"]];
+document.getElementById("awards").innerHTML=aw.map(a=>`<div class="item"><span class="t">${a[0]}</span><p>${a[1]}</p></div>`).join("");
+}
+</script>
+</body>
+</html>
